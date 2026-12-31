@@ -1,8 +1,11 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
+from app.routers import documents
 
 from backend.app.core.database import init_db
+
+app.include_router(documents.router, prefix="/api")
 
 
 @asynccontextmanager
