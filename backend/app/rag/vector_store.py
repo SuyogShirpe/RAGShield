@@ -43,7 +43,7 @@ def add_document_chunks(
     )
 
 
-def delete_document_chunk(document_id: int):
+def delete_document_chunks(document_id: int):
     collection.delete(
         where={"document_id": document_id}
     )
