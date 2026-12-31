@@ -130,10 +130,10 @@ def delete_document(db: Session, document_id: int):
                 embeddings = texts_embedding(chunks)
 
                 add_document_chunks(
-                    document_id = document_id
-                    filename = filename
-                    chunks = chunks
-                    embeddings = embeddings
+                    document_id = document_id,
+                    filename = filename,
+                    chunks = chunks,
+                    embeddings = embeddings,
                     document_type = document_type.value
                 )
             except Exception:
