@@ -6,7 +6,7 @@ from app.services import document_service
 
 
 router = APIRouter(
-    prefix = "/documents"
+    prefix = "/documents",
     tags = ["Documents"]
 
 )
