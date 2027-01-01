@@ -48,7 +48,7 @@ def delete_document_chunks(document_id: int):
         where={"document_id": document_id}
     )
 
-def search_chunks(query_embedding: list[float], top_k: int = 5):
+def search_chunks(query_embedding: list[float], top_k: int = 3):
 
     count = collection.count()
 
