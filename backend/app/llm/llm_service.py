@@ -12,13 +12,23 @@ client = OpenAI(
     api_key= api_key,
 )
 
-def call_llm(messages, model=None, temperature = 0.2):
+def resolve_model_name(model: str | None = None) -> str:
+    selected_model = model or default_model
+    if not selected_model:
+        raise RuntimeError("LLM_MODEL is not configured and no model was provided")
+    return selected_model
+
+
+def call_llm(messages, model: str | None = None, temperature = 0.2) -> str:
 
     response = client.chat.completions.create(
-        model = default_model,
+        model = resolve_model_name(model),
         messages = messages,
         temperature = temperature,
         max_tokens = 2000
     )
 
-    return response.choices[0].message.content
+    answer = response.choices[0].message.content
+    if answer is None:
+        raise RuntimeError("LLM returned an empty response")
+    return answer
