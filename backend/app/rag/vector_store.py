@@ -2,7 +2,7 @@ import chromadb
 
 chroma = chromadb.PersistentClient(path="./chroma_db")
 
-collection = chroma.get_or_create_collection(name="company_documetns", embedding_funtion = None, configuration = {
+collection = chroma.get_or_create_collection(name="company_documetns", embedding_function = None, configuration = {
     "hnsw": {
             "space": "cosine"
         }

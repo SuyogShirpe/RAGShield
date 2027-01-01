@@ -17,7 +17,7 @@ def recursive_chunking(text, max_size : int = 200) -> list[str]:
             chunks.append(para)
 
         else:
-            sentences = para.replace(".", ".\n").splti("\n") 
+            sentences = para.replace(".", ".\n").split("\n") 
             current, current_len = [], 0
             for sent in sentences:
                 sent_len = len(sent.split())
@@ -32,5 +32,5 @@ def recursive_chunking(text, max_size : int = 200) -> list[str]:
             if current:
                 chunks.append(" ".join(current))
 
-    return [c for c in chunks if len(c.spilt) > 10]
+    return [c for c in chunks if len(c.split()) > 10]
 

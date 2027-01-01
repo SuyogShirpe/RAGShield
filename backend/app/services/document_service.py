@@ -67,13 +67,10 @@ def create_document(db: Session, request: DocumentCreate):
                 logger.exception("Vector cleanup failed")
 
         logger.exception("Document ingestion failed")
-
-
-
-    raise HTTPException(
-        status_code=500,
-        detail = "Failed to process Document"
-    ) from e
+        raise HTTPException(
+            status_code=500,
+            detail="Failed to process Document"
+        ) from e
 
 
 def get_all_documents(db: Session):
@@ -92,7 +89,7 @@ def get_document_by_id(db: Session, document_id: int):
 
 
 def delete_document(db: Session, document_id: int):
-    document = get_document_by_id(document_id)
+    document = document_repository.get_document_by_id(db, document_id)
 
     test_case = db.query(TestCase).filter(
         TestCase.document_id == document_id
@@ -140,8 +137,7 @@ def delete_document(db: Session, document_id: int):
                 logger.exception("Vector restoration failed")
 
         logger.exception("Document deletion failed")
-
-    raise HTTPException(
+        raise HTTPException(
             status_code=500,
             detail="Failed to delete document"
         ) from e

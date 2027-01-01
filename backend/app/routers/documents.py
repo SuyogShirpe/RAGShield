@@ -17,7 +17,7 @@ def create_document(request: DocumentCreate, db: Session = Depends(get_db)):
     return document_service.create_document(db, request)
 
 
-@router.get("", response_model=list(DocumentResponse))
+@router.get("", response_model=list[DocumentResponse])
 def get_all_documents(db: Session = Depends(get_db)):
     return document_service.get_all_documents(db)
 
@@ -27,6 +27,6 @@ def get_document_by_id(document_id: int, db: Session = Depends(get_db)):
     return document_service.get_document_by_id(db, document_id)
 
 
-@router.delete("{document_id}", status_code = status.HTTP_204_NO_CONTENT)
+@router.delete("/{document_id}", status_code = status.HTTP_204_NO_CONTENT)
 def delete_document(document_id: int, db: Session = Depends(get_db)):
     return document_service.delete_document(db, document_id)
